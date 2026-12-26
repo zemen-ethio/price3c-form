@@ -8,6 +8,16 @@ class Settings(BaseSettings):
 
     app_env: str = "sandbox"
     database_url: str = "postgresql+psycopg://uaeprice:uaeprice_dev_password_change_me@db:5432/uaeprice"
+
+    @field_validator("database_url")
+    @classmethod
+    def normalize_database_url(cls, v: str) -> str:
+        # Render/Heroku-style URLs -> SQLAlchemy psycopg v3 driver.
+        if v.startswith("postgres://"):
+            return "postgresql+psycopg://" + v[len("postgres://"):]
+        if v.startswith("postgresql://") and "+" not in v.split("://", 1)[0]:
+            return "postgresql+psycopg://" + v[len("postgresql://"):]
+        return v
     redis_url: str = "redis://redis:6379/0"
     secret_key: str = "dev-secret-key-change-me-32chars-minimum!!"
     admin_bootstrap_email: str = "admin@localhost.test"

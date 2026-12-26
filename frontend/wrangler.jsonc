@@ -2,13 +2,18 @@
   "$schema": "./node_modules/wrangler/config-schema.json",
   "name": "price3c-form",
   "compatibility_date": "2026-03-13",
+  "main": "./worker.js",
   "workers_dev": true,
   "preview_urls": true,
   "assets": {
     "directory": "./out",
+    "binding": "ASSETS",
     "not_found_handling": "404-page"
   },
   "routes": [
     { "pattern": "form.price3c.com", "custom_domain": true }
-  ]
+  ],
+  "vars": {
+    "BACKEND_ORIGIN": ""
+  }
 }

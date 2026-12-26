@@ -1,0 +1,26 @@
+services:
+  - type: web
+    name: price3c-api
+    runtime: python
+    rootDir: backend
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn app.main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /api/health
+    envVars:
+      - key: PYTHON_VERSION
+        value: "3.12.3"
+      - key: DATABASE_URL
+        sync: false
+      - key: SECRET_KEY
+        sync: false
+      - key: ADMIN_BOOTSTRAP_EMAIL
+        sync: false
+      - key: ADMIN_BOOTSTRAP_PASSWORD
+        sync: false
+      - key: CORS_ORIGINS
+        value: "https://form.price3c.com,https://price3c-form.nbelay10.workers.dev,https://price3c.com,https://www.price3c.com"
+      - key: PUBLIC_BASE_URL
+        value: "https://form.price3c.com"
+      - key: APP_ENV
+        value: "production"
