@@ -52,25 +52,11 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
       </head>
       <body className={plusJakarta.className}>
-        <div className="status-banner">
-          <strong>Pilot preview / sandbox.</strong> Prices are VAT-inclusive where provided. No real retailer partnerships claimed.
-        </div>
         <header className="sticky top-0 z-40 border-b border-[rgba(90,112,158,0.30)] bg-[rgba(6,24,68,0.55)] backdrop-blur-[18px] backdrop-saturate-150">
           <div className="mx-auto flex w-full max-w-6xl flex-col gap-4 px-5 py-4 sm:flex-row sm:items-center sm:justify-between sm:px-6">
-            <Link href="/" className="flex items-center gap-3" aria-label="price3c Merchant Portal home">
-              <img
-                src="/logo.webp"
-                alt="price3c logo"
-                width={120}
-                height={60}
-                className="h-11 w-auto rounded-md"
-                loading="eager"
-                decoding="async"
-              />
-              <span className="leading-tight">
-                <span className="block text-[18px] font-bold tracking-[-0.01em] text-white">form.price3c.com</span>
-                <span className="block text-[12px] font-medium text-[#B8C5DB]">Merchant &amp; Admin Portal</span>
-              </span>
+            <Link href="/" className="leading-tight" aria-label="form.price3c.com home">
+              <span className="block text-[18px] font-bold tracking-[-0.01em] text-white">form.price3c.com</span>
+              <span className="block text-[12px] font-medium text-[#B8C5DB]">Merchant &amp; Admin Portal</span>
             </Link>
             <nav className="flex flex-wrap items-center gap-x-5 gap-y-2 text-[14px] font-semibold text-[#D7E2F5]">
               <Link href="/" className="transition-colors hover:text-white">Search</Link>
