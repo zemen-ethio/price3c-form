@@ -24,5 +24,9 @@ coverage/
 test-results/
 
 # Next.js build output
-apps/web/out/
+frontend/out/
 out/
+
+# TypeScript build info
+*.tsbuildinfo
+frontend/.wrangler/

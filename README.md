@@ -4,8 +4,8 @@ Clean final website/app package for the UAE PriceCompare sandbox build.
 
 ## What's included
 
-- `apps/api` — FastAPI backend (auth/RBAC, merchant branches, CSV/XLSX ingestion, public search, smart-basket optimizer, WhatsApp lead redirect, commercial API endpoints, admin/merchant APIs).
-- `apps/web` — Next.js web UI (search, smart basket, merchant portal, admin).
+- `backend` — FastAPI backend (auth/RBAC, merchant branches, CSV/XLSX ingestion, public search, smart-basket optimizer, WhatsApp lead redirect, commercial API endpoints, admin/merchant APIs).
+- `frontend` — Next.js web UI (search, smart basket, merchant portal, admin).
 - `docker/` — Caddy config and DB init.
 - `docs/sop/` — SOPs, sample CSVs, and project reference documents.
 - `scripts/start-local.ps1` — Windows helper to start API + web locally (idempotent).
@@ -35,7 +35,7 @@ Open http://localhost (Caddy proxies web + API).
 ### 1) API
 
 ```powershell
-cd apps/api
+cd backend
 py -3.12 -m venv .venv
 .\.venv\Scripts\python -m pip install -r requirements.txt -r requirements-dev.txt
 $env:DATABASE_URL="sqlite:///./sandbox.db"
@@ -53,7 +53,7 @@ API health: http://localhost:8000/api/health
 ### 2) Web
 
 ```powershell
-cd apps/web
+cd frontend
 npm install
 $env:NEXT_PUBLIC_API_BASE_URL="http://localhost:8000/api/v1"
 npx next dev -p 3000

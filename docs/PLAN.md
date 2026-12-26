@@ -59,8 +59,8 @@
 
 ### Monorepo layout
 ```
-/apps/web        Next.js (TS, Tailwind, next-intl or equivalent) - public + merchant + admin
-/apps/api        FastAPI (Py3.12) - REST API, auth, ingestion, search, basket, leads, billing
+/frontend        Next.js (TS, Tailwind, next-intl or equivalent) - public + merchant + admin
+/backend        FastAPI (Py3.12) - REST API, auth, ingestion, search, basket, leads, billing
 /apps/worker     arq worker - file processing, alerts, schedules, cleanup
 /agent           Windows folder-sync agent (Python, packaged to exe) + config sample
 /packages/shared (optional) shared schemas/types/constants (keep minimal)

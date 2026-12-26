@@ -11,14 +11,14 @@ Build/clean a dashboard/form where supermarkets/retailers upload their latest pr
 ### A. Cleaned final package
 - Created clean folder: `price3c-form/final-website/` (original `Best SOP/` left untouched).
 - Copied only needed project files:
-  - `apps/api` (FastAPI backend)
-  - `apps/web` (Next.js merchant/admin dashboard)
+  - `backend` (FastAPI backend)
+  - `frontend` (Next.js merchant/admin dashboard)
   - `docker/`, `docker-compose.yml`, `.github/workflows/ci.yml`, `docs/`, `scripts/`, `.env.example`, `.gitignore`, `README.md`
 - Removed junk/sensitive/local artifacts from the final copy:
   - `.env` files, local DBs (`*.db`), `__pycache__`, `.next`, `node_modules`, `.venv`, temp scripts (`_tmp_*`), duplicate `(1)` docs.
 
 ### B. Added live feed for price3c.com (the key connector)
-File changed: `price3c-form/final-website/apps/api/app/routers/public.py`
+File changed: `price3c-form/final-website/backend/app/routers/public.py`
 
 Added endpoints:
 - `GET /api/v1/price3c/feed`
@@ -33,7 +33,7 @@ What the feed does:
 - Updates automatically whenever a merchant publishes a new upload (no manual JSON editing).
 
 ### C. Improved merchant upload UX for real operations
-File changed: `price3c-form/final-website/apps/web/src/app/merchant/page.tsx`
+File changed: `price3c-form/final-website/frontend/src/app/merchant/page.tsx`
 - Added **"Full price list"** checkbox (sends `confirm_full_upload=true/false`).
 - Added on-screen note showing live feed URL: `/api/v1/price3c/feed`.
 
@@ -51,8 +51,8 @@ File added: `price3c-form/final-website/scripts/sync-pos-export.ps1`
 
 ### F. Validation performed
 - Python compile check passed:
-  - `apps/api/app/routers/public.py` ✅
-  - `apps/api/app/routers/ingestion.py` ✅
+  - `backend/app/routers/public.py` ✅
+  - `backend/app/routers/ingestion.py` ✅
 
 ## 3) How it works (end-to-end)
 
@@ -167,8 +167,8 @@ Best when: you need "hands-off" automation across many chains.
 - Enable monitoring/backups/rate limits.
 
 ## 8) Files changed/added in this implementation pass
-- `price3c-form/final-website/apps/api/app/routers/public.py` (added price3c live feed endpoint + helpers)
-- `price3c-form/final-website/apps/web/src/app/merchant/page.tsx` (full-upload checkbox + feed note)
+- `price3c-form/final-website/backend/app/routers/public.py` (added price3c live feed endpoint + helpers)
+- `price3c-form/final-website/frontend/src/app/merchant/page.tsx` (full-upload checkbox + feed note)
 - `price3c-form/final-website/scripts/sync-pos-export.ps1` (POS auto-sync template)
 - `price3c/final-website/frontend/src/lib/api.ts` (price3c frontend now reads live feed URL/env)
 - `price3c-form/final-website/README.md` (clean project readme)
