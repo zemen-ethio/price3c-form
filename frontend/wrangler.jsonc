@@ -14,6 +14,6 @@
     { "pattern": "form.price3c.com", "custom_domain": true }
   ],
   "vars": {
-    "BACKEND_ORIGIN": ""
+    "BACKEND_ORIGIN": "https://price3c-form.onrender.com"
   }
 }
