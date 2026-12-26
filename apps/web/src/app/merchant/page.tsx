@@ -101,6 +101,33 @@ export default function MerchantPage() {
       <p className="section-subtitle">Create branches and publish your latest POS/barcode price list. Every publish updates the live price3c.com feed automatically.</p>
     </section>
 
+    <section className="glass-card p-6 sm:p-7">
+      <div className="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between mb-5">
+        <div>
+          <p className="text-[12px] font-semibold uppercase tracking-[0.2em] text-[#B8C5DB]">The 3Cs for Retailers</p>
+          <h2 className="text-[28px] font-bold text-white mt-2">Cost. <span className="text-[#9FD6FF]">Customer.</span> Competition.</h2>
+          <p className="text-[14px] text-[#B8C5DB] mt-2">Set a price that covers your costs and suits your market.</p>
+        </div>
+        <a className="text-link text-[14px] self-start sm:self-auto" href="https://www.price3c.com/sellers" target="_blank" rel="noreferrer">www.price3c.com/sellers</a>
+      </div>
+      <div className="grid gap-3 md:grid-cols-4">
+        {[
+          { step: '1', title: 'Cost', text: 'Add product cost, overhead, delivery and fees to find your minimum price.' },
+          { step: '2', title: 'Customer', text: 'Identify your buyers and what they are willing to pay.' },
+          { step: '3', title: 'Competition', text: 'Check comparable prices at www.price3c.com/sellers.' },
+          { step: '4', title: 'Set price', text: 'Choose a price above your minimum, state whether VAT is included, and review it weekly.' },
+        ].map((item) => (
+          <div key={item.title} className="glass-panel p-4">
+            <div className="flex items-center gap-2 mb-2">
+              <span className="inline-flex h-7 w-7 items-center justify-center rounded-full border-2 border-white/70 text-white text-[12px] font-bold">{item.step}</span>
+              <h3 className="text-[18px] font-semibold text-white">{item.title}</h3>
+            </div>
+            <p className="text-[13px] leading-[1.6] text-[#B8C5DB]">{item.text}</p>
+          </div>
+        ))}
+      </div>
+    </section>
+
     <section className="glass-card p-5 sm:p-6 space-y-4">
       <div className="flex items-end justify-between gap-4 flex-wrap">
         <div>

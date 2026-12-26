@@ -34,6 +34,33 @@ export default function Home() {
         </p>
       </section>
 
+      <section className="glass-card p-6 sm:p-8">
+        <p className="text-center text-[12px] font-semibold uppercase tracking-[0.2em] text-[#B8C5DB] mb-3">The 3Cs for Retailers</p>
+        <h2 className="text-[30px] sm:text-[36px] font-bold text-white text-center leading-[1.2]">
+          Cost. <span className="text-[#9FD6FF]">Customer.</span> Competition.
+        </h2>
+        <p className="text-[15px] text-[#B8C5DB] text-center mt-3 max-w-2xl mx-auto">
+          Set a price that covers your costs and suits your market.
+        </p>
+        <div className="grid gap-4 md:grid-cols-3 mt-8">
+          {[
+            { step: '1', title: 'Cost', text: 'Add product cost, overhead, delivery and fees to find your minimum price.' },
+            { step: '2', title: 'Customer', text: 'Identify your buyers and what they are willing to pay.' },
+            { step: '3', title: 'Competition', text: 'Check comparable prices at www.price3c.com/sellers.' },
+            { step: '4', title: 'Set price', text: 'Choose a price above your minimum, state whether VAT is included, and review it weekly.' },
+          ].map((item) => (
+            <div key={item.title} className="glass-panel p-5">
+              <div className="flex items-center gap-3 mb-3">
+                <span className="inline-flex h-9 w-9 items-center justify-center rounded-full border-2 border-white/70 text-white text-[14px] font-bold">{item.step}</span>
+                <h3 className="text-[20px] font-semibold text-white">{item.title}</h3>
+              </div>
+              <p className="text-[14px] leading-[1.6] text-[#B8C5DB]">{item.text}</p>
+            </div>
+          ))}
+        </div>
+        <p className="mt-6 text-[13px] text-[#B8C5DB] text-center">Both slogans use three words starting with C, which ties them to the <span className="text-white font-semibold">3C</span> in <span className="text-white font-semibold">price3c</span>.</p>
+      </section>
+
       <section className="glass-card p-5 sm:p-6">
         <div className="grid gap-3 md:grid-cols-5">
           <div className="md:col-span-2">
