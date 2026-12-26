@@ -36,6 +36,8 @@ class Settings(BaseSettings):
     upload_max_rows: int = 100000
     raw_upload_retention_hours: int = 0
     trusted_proxy_ips: str = "172.16.0.0/12,127.0.0.1"
+    turnstile_secret: str = ""
+    turnstile_enabled: bool = True
 
     @field_validator("secret_key")
     @classmethod

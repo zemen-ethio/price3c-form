@@ -18,6 +18,8 @@ services:
         sync: false
       - key: ADMIN_BOOTSTRAP_PASSWORD
         sync: false
+      - key: TURNSTILE_SECRET
+        sync: false
       - key: CORS_ORIGINS
         value: "https://form.price3c.com,https://price3c-form.nbelay10.workers.dev,https://price3c.com,https://www.price3c.com"
       - key: PUBLIC_BASE_URL

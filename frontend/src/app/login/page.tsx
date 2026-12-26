@@ -1,10 +1,22 @@
 "use client";
-import { Suspense, useEffect, useState } from 'react';
+import { Suspense, useEffect, useRef, useState } from 'react';
 import { useRouter, useSearchParams } from 'next/navigation';
 import { api } from '@/lib/api';
 import { createClient, supabaseConfigured } from '@/lib/supabase/client';
 
 type Role = 'merchant' | 'admin';
+
+declare global {
+  interface Window {
+    turnstile?: {
+      render: (container: string | HTMLElement, options: Record<string, unknown>) => string;
+      reset: (widgetId?: string) => void;
+      remove: (widgetId?: string) => void;
+    };
+  }
+}
+
+const TURNSTILE_SITE_KEY = process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY || '0x4AAAAAAHC_TJeyJEAMa9jX';
 
 function LoginInner() {
   const router = useRouter();
@@ -20,9 +32,53 @@ function LoginInner() {
   const [msg, setMsg] = useState('');
   const [loading, setLoading] = useState(false);
   const [checking, setChecking] = useState(true);
+  const [turnstileToken, setTurnstileToken] = useState('');
+  const [turnstileReady, setTurnstileReady] = useState(false);
+  const turnstileRef = useRef<HTMLDivElement | null>(null);
+  const turnstileWidgetId = useRef<string | null>(null);
 
   const useSupabase = supabaseConfigured();
   const supabase = createClient();
+
+  useEffect(() => {
+    if (window.turnstile) { setTurnstileReady(true); return; }
+    const existing = document.querySelector('script[data-turnstile-script="1"]') as HTMLScriptElement | null;
+    if (existing) {
+      existing.addEventListener('load', () => setTurnstileReady(true), { once: true });
+      return;
+    }
+    const s = document.createElement('script');
+    s.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';
+    s.async = true;
+    s.defer = true;
+    s.dataset.turnstileScript = '1';
+    s.onload = () => setTurnstileReady(true);
+    document.head.appendChild(s);
+  }, []);
+
+  useEffect(() => {
+    if (!turnstileReady || !turnstileRef.current || !window.turnstile) return;
+    if (turnstileWidgetId.current) {
+      try { window.turnstile.remove(turnstileWidgetId.current); } catch {}
+      turnstileWidgetId.current = null;
+    }
+    setTurnstileToken('');
+    turnstileWidgetId.current = window.turnstile.render(turnstileRef.current, {
+      sitekey: TURNSTILE_SITE_KEY,
+      action: mode === 'signup' ? 'signup' : 'login',
+      theme: 'dark',
+      callback: (token: string) => setTurnstileToken(token),
+      'expired-callback': () => setTurnstileToken(''),
+      'error-callback': () => setTurnstileToken(''),
+    });
+  }, [turnstileReady, mode, role]);
+
+  function resetTurnstile() {
+    setTurnstileToken('');
+    if (turnstileWidgetId.current && window.turnstile) {
+      try { window.turnstile.reset(turnstileWidgetId.current); } catch {}
+    }
+  }
 
   useEffect(() => {
     const safeNext = next && next.startsWith('/') && !next.startsWith('//') ? next : '';
@@ -68,23 +124,24 @@ function LoginInner() {
       return roleDest;
     };
     try {
+      if (!turnstileToken) throw new Error('Please complete the security check.');
       if (useSupabase && supabase) {
         const { data, error } = await supabase.auth.signInWithPassword({ email, password });
         if (error) throw error;
         const user = data.user;
         const r = (user?.app_metadata?.role || user?.user_metadata?.role || role).toString();
-        if (role === 'admin' && r !== 'admin') { setMsg('This account is not an admin. Ask an admin to set your role=admin in Supabase profiles.'); setLoading(false); return; }
-        if (role === 'merchant' && r === 'admin') { setMsg('This account is an admin account. Use Admin sign in.'); setLoading(false); return; }
+        if (role === 'admin' && r !== 'admin') { setMsg('This account is not an admin. Ask an admin to set your role=admin in Supabase profiles.'); resetTurnstile(); setLoading(false); return; }
+        if (role === 'merchant' && r === 'admin') { setMsg('This account is an admin account. Use Admin sign in.'); resetTurnstile(); setLoading(false); return; }
         router.replace(destForRole(r));
         router.refresh();
         return;
       }
       // fallback: existing FastAPI auth
-      const r = await api('/auth/login', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ email, password }) });
-      if (role === 'admin' && r.role !== 'admin') { setMsg('This account is not an admin account. Use Merchant sign in.'); setLoading(false); return; }
-      if (role === 'merchant' && r.role !== 'merchant') { setMsg('This account is an admin account. Use Admin sign in.'); setLoading(false); return; }
+      const r = await api('/auth/login', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ email, password, turnstile_token: turnstileToken }) });
+      if (role === 'admin' && r.role !== 'admin') { setMsg('This account is not an admin account. Use Merchant sign in.'); resetTurnstile(); setLoading(false); return; }
+      if (role === 'merchant' && r.role !== 'merchant') { setMsg('This account is an admin account. Use Admin sign in.'); resetTurnstile(); setLoading(false); return; }
       router.replace(destForRole(r.role));
-    } catch (err: any) { setMsg(err.message || 'Sign in failed'); }
+    } catch (err: any) { setMsg(err.message || 'Sign in failed'); resetTurnstile(); }
     setLoading(false);
   }
 
@@ -92,6 +149,7 @@ function LoginInner() {
     e.preventDefault();
     setLoading(true); setMsg('');
     try {
+      if (!turnstileToken) throw new Error('Please complete the security check.');
       if (useSupabase && supabase) {
         const { data, error } = await supabase.auth.signUp({
           email,
@@ -110,14 +168,16 @@ function LoginInner() {
         }
         setMsg('Account created. Check your email to confirm, then sign in. An admin must approve your merchant account before publishing.');
         setMode('signin');
+        resetTurnstile();
         setLoading(false);
         return;
       }
       // fallback: existing FastAPI auth
-      const r = await api('/auth/signup', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ email, password, merchant_name: merchantName }) });
+      const r = await api('/auth/signup', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ email, password, merchant_name: merchantName, turnstile_token: turnstileToken }) });
       setMsg(`Account created (status: ${r.status || 'pending'}). You can sign in after admin approval.`);
       setMode('signin');
-    } catch (err: any) { setMsg(err.message || 'Sign up failed'); }
+      resetTurnstile();
+    } catch (err: any) { setMsg(err.message || 'Sign up failed'); resetTurnstile(); }
     setLoading(false);
   }
 
@@ -196,6 +256,7 @@ function LoginInner() {
               <label className="label-text mb-2 block">Password</label>
               <input className="field-input" type="password" value={password} onChange={e => setPassword(e.target.value)} placeholder="Minimum 10 characters" required />
             </div>
+            <div className="pt-1"><div ref={turnstileRef} /></div>
             {msg && <div className="msg-block">{msg}</div>}
             <button type="submit" disabled={loading} className="btn-primary w-full">{loading ? 'Please wait...' : 'Create merchant account'}</button>
           </form>
@@ -210,6 +271,7 @@ function LoginInner() {
                 <label className="label-text mb-2 block">Password</label>
                 <input className="field-input" type="password" value={password} onChange={e => setPassword(e.target.value)} placeholder="Enter password" required />
               </div>
+              <div className="pt-1"><div ref={turnstileRef} /></div>
               {msg && <div className="msg-block">{msg}</div>}
               <button type="submit" disabled={loading} className="btn-primary w-full">{loading ? 'Signing in...' : `Sign in with Email`}</button>
             </form>

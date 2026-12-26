@@ -1,6 +1,8 @@
 from fastapi import APIRouter, Depends, HTTPException, Request, Response
 from sqlalchemy.orm import Session
 from pydantic import BaseModel, field_validator
+from urllib.parse import urlparse
+import httpx
 from app.db import get_db
 from app import models
 from app.config import settings
@@ -8,6 +10,50 @@ from app.security import hash_password, verify_password, make_session, read_sess
 
 router = APIRouter(prefix="/api/v1/auth", tags=["auth"])
 COOKIE = "uaeprice_session"
+
+
+def _client_ip(request: Request) -> str | None:
+    xff = (request.headers.get("x-forwarded-for") or "").split(",")[0].strip()
+    if xff:
+        return xff
+    return request.client.host if request.client else None
+
+
+def verify_turnstile(token: str | None, request: Request, expected_action: str) -> None:
+    secret = (settings.turnstile_secret or "").strip()
+    if not secret:
+        # Not configured yet: skip verification so rollout does not lock out users.
+        # Set TURNSTILE_SECRET in backend env to enforce.
+        return
+    if not token or not isinstance(token, str) or len(token) > 2048:
+        raise HTTPException(status_code=403, detail="Turnstile verification required")
+    allowed_hostnames = {
+        urlparse(o).hostname
+        for o in settings.cors_origin_list()
+        if urlparse(o).hostname
+    }
+    allowed_hostnames.update({"localhost", "127.0.0.1"})
+    try:
+        resp = httpx.post(
+            "https://challenges.cloudflare.com/turnstile/v0/siteverify",
+            data={
+                "secret": secret,
+                "response": token,
+                **({"remoteip": _client_ip(request)} if _client_ip(request) else {}),
+            },
+            timeout=10.0,
+        )
+        resp.raise_for_status()
+        result = resp.json()
+    except Exception:
+        raise HTTPException(status_code=403, detail="Turnstile verification failed")
+    if not result.get("success"):
+        raise HTTPException(status_code=403, detail="Turnstile verification failed")
+    if result.get("action") != expected_action:
+        raise HTTPException(status_code=403, detail="Turnstile action mismatch")
+    hostname = result.get("hostname")
+    if hostname not in allowed_hostnames:
+        raise HTTPException(status_code=403, detail="Turnstile hostname mismatch")
 
 
 def _cookie_secure(request: Request) -> bool:
@@ -56,6 +102,7 @@ class SignupBody(BaseModel):
     password: str
     merchant_name: str
     trade_license_no: str | None = None
+    turnstile_token: str | None = None
     @field_validator('email')
     @classmethod
     def v(cls,v):
@@ -68,6 +115,7 @@ class LoginBody(BaseModel):
     email: str
     password: str
     totp_code: str | None = None
+    turnstile_token: str | None = None
     @field_validator('email')
     @classmethod
     def v(cls,v):
@@ -77,7 +125,8 @@ class TotpVerifyBody(BaseModel):
     code: str
 
 @router.post("/signup")
-def signup(body: SignupBody, db: Session = Depends(get_db)):
+def signup(body: SignupBody, request: Request, db: Session = Depends(get_db)):
+    verify_turnstile(body.turnstile_token, request, "signup")
     email = body.email.lower().strip()
     if db.query(models.User).filter(models.User.email == email).first():
         raise HTTPException(status_code=400, detail="Email already registered")
@@ -93,6 +142,7 @@ def signup(body: SignupBody, db: Session = Depends(get_db)):
 
 @router.post("/login")
 def login(body: LoginBody, request: Request, response: Response, db: Session = Depends(get_db)):
+    verify_turnstile(body.turnstile_token, request, "login")
     email = body.email.lower().strip()
     user = db.query(models.User).filter(models.User.email == email).first()
     if not user or not verify_password(body.password, user.password_hash):
