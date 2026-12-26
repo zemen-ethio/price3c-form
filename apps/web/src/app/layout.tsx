@@ -10,8 +10,30 @@ const plusJakarta = Plus_Jakarta_Sans({
 });
 
 export const metadata = {
+  metadataBase: new URL('https://form.price3c.com'),
   title: 'form.price3c.com | Merchant Portal',
   description: 'Sign in to publish live merchant price updates for price3c.com.',
+  applicationName: 'price3c Merchant Portal',
+  alternates: { canonical: '/' },
+  icons: {
+    icon: [
+      { url: '/favicon.ico', sizes: '48x48' },
+      { url: '/icon-32.png', sizes: '32x32', type: 'image/png' },
+      { url: '/icon-192.png', sizes: '192x192', type: 'image/png' },
+      { url: '/icon-512.png', sizes: '512x512', type: 'image/png' },
+    ],
+    apple: [{ url: '/apple-touch-icon.png', sizes: '180x180', type: 'image/png' }],
+    shortcut: ['/favicon.ico'],
+  },
+  openGraph: {
+    title: 'form.price3c.com | Merchant Portal',
+    description: 'Sign in to publish live merchant price updates for price3c.com.',
+    url: 'https://form.price3c.com',
+    siteName: 'price3c Merchant Portal',
+    type: 'website',
+    images: [{ url: '/logo.png', width: 360, height: 180, alt: 'price3c logo' }],
+  },
+  robots: { index: true, follow: true },
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
@@ -23,8 +45,16 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         </div>
         <header className="sticky top-0 z-40 border-b border-[rgba(90,112,158,0.30)] bg-[rgba(6,24,68,0.55)] backdrop-blur-[18px] backdrop-saturate-150">
           <div className="mx-auto flex w-full max-w-6xl flex-col gap-4 px-5 py-4 sm:flex-row sm:items-center sm:justify-between sm:px-6">
-            <Link href="/" className="flex items-center gap-3">
-              <span className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-[rgba(255,255,255,0.35)] bg-[rgba(255,255,255,0.10)] text-sm font-bold text-white shadow-[0_8px_24px_rgba(0,0,0,0.2)]">P3</span>
+            <Link href="/" className="flex items-center gap-3" aria-label="price3c Merchant Portal home">
+              <img
+                src="/logo.webp"
+                alt="price3c logo"
+                width={120}
+                height={60}
+                className="h-11 w-auto rounded-md"
+                loading="eager"
+                decoding="async"
+              />
               <span className="leading-tight">
                 <span className="block text-[18px] font-bold tracking-[-0.01em] text-white">form.price3c.com</span>
                 <span className="block text-[12px] font-medium text-[#B8C5DB]">Merchant &amp; Admin Portal</span>
