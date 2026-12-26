@@ -57,7 +57,7 @@ function LoginInner() {
   }, []);
 
   useEffect(() => {
-    if (!turnstileReady || !turnstileRef.current || !window.turnstile) return;
+    if (checking || !turnstileReady || !turnstileRef.current || !window.turnstile) return;
     if (turnstileWidgetId.current) {
       try { window.turnstile.remove(turnstileWidgetId.current); } catch {}
       turnstileWidgetId.current = null;
@@ -71,7 +71,13 @@ function LoginInner() {
       'expired-callback': () => setTurnstileToken(''),
       'error-callback': () => setTurnstileToken(''),
     });
-  }, [turnstileReady, mode, role]);
+    return () => {
+      if (turnstileWidgetId.current && window.turnstile) {
+        try { window.turnstile.remove(turnstileWidgetId.current); } catch {}
+        turnstileWidgetId.current = null;
+      }
+    };
+  }, [checking, turnstileReady, mode, role]);
 
   function resetTurnstile() {
     setTurnstileToken('');
