@@ -1,6 +1,7 @@
 import './globals.css';
 import Link from 'next/link';
 import { Plus_Jakarta_Sans } from 'next/font/google';
+import PWAInstallPrompt from '@/components/PWAInstallPrompt';
 
 const plusJakarta = Plus_Jakarta_Sans({
   subsets: ['latin'],
@@ -34,11 +35,22 @@ export const metadata = {
     images: [{ url: '/logo.png', width: 360, height: 180, alt: 'price3c logo' }],
   },
   robots: { index: true, follow: true },
+  manifest: '/manifest.json',
+  appleWebApp: { capable: true, statusBarStyle: 'default', title: '3C' },
+};
+
+export const viewport = {
+  themeColor: '#183F8A',
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en" className={plusJakarta.variable}>
+      <head>
+        <meta name="mobile-web-app-capable" content="yes" />
+        <meta name="application-name" content="3C" />
+        <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+      </head>
       <body className={plusJakarta.className}>
         <div className="status-banner">
           <strong>Pilot preview / sandbox.</strong> Prices are VAT-inclusive where provided. No real retailer partnerships claimed.
@@ -74,6 +86,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             <span className="font-semibold text-white">Resonwave Technology</span> &middot; Secure merchant ingestion portal &middot; Publishes live prices to <span className="font-semibold text-white">price3c.com</span>.
           </div>
         </footer>
+        <PWAInstallPrompt />
+        <script dangerouslySetInnerHTML={{ __html: `if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('/sw.js').catch(function(){})})}` }} />
       </body>
     </html>
   );
