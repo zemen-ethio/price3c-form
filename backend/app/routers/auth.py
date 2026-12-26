@@ -3,10 +3,19 @@ from sqlalchemy.orm import Session
 from pydantic import BaseModel, field_validator
 from app.db import get_db
 from app import models
+from app.config import settings
 from app.security import hash_password, verify_password, make_session, read_session, generate_totp_secret, verify_totp
 
 router = APIRouter(prefix="/api/v1/auth", tags=["auth"])
 COOKIE = "uaeprice_session"
+
+
+def _cookie_secure(request: Request) -> bool:
+    # Use secure cookies in production/HTTPS. Keeps local HTTP dev working.
+    if settings.app_env == "production":
+        return True
+    xf_proto = (request.headers.get("x-forwarded-proto") or "").lower()
+    return request.url.scheme == "https" or xf_proto == "https"
 
 
 def get_current_user(request: Request, db: Session = Depends(get_db)) -> models.User:
@@ -83,7 +92,7 @@ def signup(body: SignupBody, db: Session = Depends(get_db)):
     return {"ok": True, "merchant_id": merchant.id, "status": merchant.status}
 
 @router.post("/login")
-def login(body: LoginBody, response: Response, db: Session = Depends(get_db)):
+def login(body: LoginBody, request: Request, response: Response, db: Session = Depends(get_db)):
     email = body.email.lower().strip()
     user = db.query(models.User).filter(models.User.email == email).first()
     if not user or not verify_password(body.password, user.password_hash):
@@ -94,12 +103,12 @@ def login(body: LoginBody, response: Response, db: Session = Depends(get_db)):
         if not body.totp_code or not user.totp_secret or not verify_totp(user.totp_secret, body.totp_code):
             raise HTTPException(status_code=401, detail="2FA code required/invalid")
     token = make_session({"uid": user.id, "role": user.role})
-    response.set_cookie(COOKIE, token, httponly=True, samesite="lax", secure=False, max_age=60*60*24*7, path="/")
+    response.set_cookie(COOKIE, token, httponly=True, samesite="lax", secure=_cookie_secure(request), max_age=60*60*24*7, path="/")
     return {"ok": True, "role": user.role, "email": user.email, "totp_enabled": user.totp_enabled}
 
 @router.post("/logout")
-def logout(response: Response):
-    response.delete_cookie(COOKIE, path="/")
+def logout(request: Request, response: Response):
+    response.delete_cookie(COOKIE, path="/", httponly=True, samesite="lax", secure=_cookie_secure(request))
     return {"ok": True}
 
 @router.get("/me")

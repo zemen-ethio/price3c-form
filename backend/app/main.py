@@ -1,6 +1,8 @@
-from fastapi import FastAPI
+from fastapi import FastAPI, Request
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.responses import JSONResponse
 from sqlalchemy import text
+from urllib.parse import urlparse
 from app.config import settings
 from app.db import engine, SessionLocal, Base
 from app import models
@@ -16,6 +18,31 @@ app.add_middleware(
     allow_methods=["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"],
     allow_headers=["*"],
 )
+
+
+@app.middleware("http")
+async def csrf_origin_check(request: Request, call_next):
+    # Basic CSRF defense for cookie-authenticated browser requests.
+    if request.method in {"POST", "PUT", "PATCH", "DELETE"} and request.cookies.get("uaeprice_session"):
+        origin = request.headers.get("origin")
+        allowed = set(settings.cors_origin_list())
+        host_origin = f"{request.url.scheme}://{request.headers.get('host')}" if request.headers.get("host") else None
+        if host_origin:
+            allowed.add(host_origin)
+        ok = False
+        if origin:
+            ok = origin in allowed
+        else:
+            referer = request.headers.get("referer")
+            if referer:
+                p = urlparse(referer)
+                ok = f"{p.scheme}://{p.netloc}" in allowed
+            else:
+                # No Origin/Referer: allow non-browser/API clients.
+                ok = True
+        if not ok:
+            return JSONResponse(status_code=403, content={"detail": "CSRF blocked: invalid origin"})
+    return await call_next(request)
 
 @app.on_event("startup")
 def startup():
