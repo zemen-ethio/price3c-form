@@ -18,13 +18,14 @@ export const metadata = {
   alternates: { canonical: '/' },
   icons: {
     icon: [
+      { url: '/favicon.webp', type: 'image/webp' },
       { url: '/favicon.ico', sizes: '48x48' },
       { url: '/icon-32.png', sizes: '32x32', type: 'image/png' },
       { url: '/icon-192.png', sizes: '192x192', type: 'image/png' },
       { url: '/icon-512.png', sizes: '512x512', type: 'image/png' },
     ],
     apple: [{ url: '/apple-touch-icon.png', sizes: '180x180', type: 'image/png' }],
-    shortcut: ['/favicon.ico'],
+    shortcut: ['/favicon.webp'],
   },
   openGraph: {
     title: 'form.price3c.com | Merchant Portal',
@@ -53,13 +54,17 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       </head>
       <body className={plusJakarta.className}>
         <header className="sticky top-0 z-40 border-b border-[rgba(90,112,158,0.30)] bg-[rgba(6,24,68,0.55)] backdrop-blur-[18px] backdrop-saturate-150">
-          <div className="mx-auto flex w-full max-w-6xl items-center justify-center px-5 py-5 sm:px-6">
-            <nav className="flex flex-wrap items-center justify-center gap-x-8 gap-y-3 text-[17px] font-bold tracking-[0.01em] text-white sm:text-[20px]">
+          <div className="mx-auto flex w-full max-w-6xl items-center justify-between gap-4 px-5 py-4 sm:px-6">
+            <Link href="/" className="flex items-center shrink-0" aria-label="price3c home">
+              <img src="/header-logo.webp" alt="price3c" className="h-10 w-auto sm:h-12" />
+            </Link>
+            <nav className="flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-[15px] font-bold tracking-[0.01em] text-white sm:gap-x-8 sm:text-[18px]">
               <Link href="/" className="transition-colors hover:text-[#9FD6FF]">Search</Link>
               <Link href="/basket" className="transition-colors hover:text-[#9FD6FF]">Smart Basket</Link>
               <Link href="/login?role=merchant&next=/merchant" className="transition-colors hover:text-[#9FD6FF]">Merchant Login</Link>
               <Link href="/login?role=admin&next=/admin" className="transition-colors hover:text-[#9FD6FF]">Admin Login</Link>
             </nav>
+            <div className="hidden w-[120px] shrink-0 lg:block" aria-hidden="true" />
           </div>
         </header>
         <main className="page-wrap">{children}</main>

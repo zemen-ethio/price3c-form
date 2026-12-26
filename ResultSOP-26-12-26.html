@@ -1,0 +1,562 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc 3.15" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>Result SOP - Price3C Form (26-12-26)</title>
+  <style>
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
+    span.smallcaps{font-variant: small-caps;}
+    em, em em em, em em em em em {
+      font-style: italic;
+    }
+    em em, em em em em {
+      font-style: normal;
+    }
+    div.columns{display: flex; gap: 1.5em;}
+    div.column{flex: auto;}
+    @media screen {
+    div.columns{gap: min(4vw, 1.5em);}
+    div.column{overflow-x: auto;}
+    }
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    /* CSS for syntax highlighting */
+    html { -webkit-text-size-adjust: 100%; }
+    pre > code.sourceCode { white-space: pre; position: relative; }
+    pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+    pre > code.sourceCode > span:empty { height: 1.2em; }
+    .sourceCode { overflow: visible; }
+    code.sourceCode > span { color: inherit; text-decoration: inherit; }
+    div.sourceCode { margin: 1em 0; }
+    pre.sourceCode { margin: 0; }
+    @media screen {
+    div.sourceCode { overflow: auto; }
+    }
+    @media print {
+    pre > code.sourceCode { white-space: pre-wrap; }
+    pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+    }
+    pre.numberSource code
+      { counter-reset: source-line 0; }
+    pre.numberSource code > span
+      { position: relative; left: -4em; counter-increment: source-line; }
+    pre.numberSource code > span > a:first-child::before
+      { content: counter(source-line);
+        position: relative; left: -1em; text-align: right; vertical-align: baseline;
+        border: none; display: inline-block;
+        -webkit-touch-callout: none; -webkit-user-select: none;
+        -khtml-user-select: none; -moz-user-select: none;
+        -ms-user-select: none; user-select: none;
+        padding: 0 4px; width: 4em;
+        color: #aaaaaa;
+      }
+    pre.numberSource { margin-left: 3em; border-left: 1px solid #aaaaaa;  padding-left: 4px; }
+    div.sourceCode, :not(pre) > code.sourceCode
+      {   }
+    @media screen {
+    pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+    }
+    code span.al { color: #ff0000; font-weight: bold; } /* Alert */
+    code span.an { color: #60a0b0; font-weight: bold; font-style: italic; } /* Annotation */
+    code span.at { color: #7d9029; } /* Attribute */
+    code span.bn { color: #40a070; } /* BaseN */
+    code span.bu { color: #008000; } /* BuiltIn */
+    code span.cf { color: #007020; font-weight: bold; } /* ControlFlow */
+    code span.ch { color: #4070a0; } /* Char */
+    code span.cn { color: #880000; } /* Constant */
+    code span.co { color: #60a0b0; font-style: italic; } /* Comment */
+    code span.cv { color: #60a0b0; font-weight: bold; font-style: italic; } /* CommentVar */
+    code span.do { color: #ba2121; font-style: italic; } /* Documentation */
+    code span.dt { color: #902000; } /* DataType */
+    code span.dv { color: #40a070; } /* DecVal */
+    code span.er { color: #ff0000; font-weight: bold; } /* Error */
+    code span.ex { } /* Extension */
+    code span.fl { color: #40a070; } /* Float */
+    code span.fu { color: #06287e; } /* Function */
+    code span.im { color: #008000; font-weight: bold; } /* Import */
+    code span.in { color: #60a0b0; font-weight: bold; font-style: italic; } /* Information */
+    code span.kw { color: #007020; font-weight: bold; } /* Keyword */
+    code span.op { color: #666666; } /* Operator */
+    code span.ot { color: #007020; } /* Other */
+    code span.pp { color: #bc7a00; } /* Preprocessor */
+    code span.sc { color: #4070a0; } /* SpecialChar */
+    code span.ss { color: #bb6688; } /* SpecialString */
+    code span.st { color: #4070a0; } /* String */
+    code span.va { color: #19177c; } /* Variable */
+    code span.vs { color: #4070a0; } /* VerbatimString */
+    code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warning */
+  </style>
+  <link rel="stylesheet" href="" />
+</head>
+<body>
+<header id="title-block-header">
+<h1 class="title">Result SOP - Price3C Form (26-12-26)</h1>
+</header>
+<h1 id="result-sop-price3c-form-merchant-price-portal-26-12-26">Result
+SOP — Price3C Form / Merchant Price Portal (26-12-26)</h1>
+<h2 id="what-this-project-is">1) What this project is</h2>
+<p>A full-stack portal where merchants upload/publish product prices,
+and <code>price3c.com</code> consumes the live feed.</p>
+<ul>
+<li><strong>Frontend (merchant/admin UI):</strong> Next.js (static
+export) served by a Cloudflare Worker.</li>
+<li><strong>Backend API:</strong> FastAPI (Python) on Render.</li>
+<li><strong>Database:</strong> Supabase Postgres (pooler
+connection).</li>
+<li><strong>Cache/queue-ready dependency:</strong> Redis (present in
+docker stack; app config includes <code>REDIS_URL</code>).</li>
+</ul>
+<p>Production endpoints (current): - Portal:
+<code>https://form.price3c.com</code> - Backend (Render):
+<code>https://price3c-form.onrender.com</code> - Health:
+<code>https://price3c-form.onrender.com/api/health</code> (also proxied
+via <code>https://form.price3c.com/api/health</code>)</p>
+<hr />
+<h2 id="tech-stack-what-each-part-does">2) Tech stack (what each part
+does)</h2>
+<h3 id="frontend">Frontend</h3>
+<ul>
+<li><strong>Next.js 14 + React 18 + TypeScript</strong>
+(<code>frontend/package.json</code>)
+<ul>
+<li>UI pages: search, basket, login, merchant, admin
+(<code>frontend/src/app/*</code>).</li>
+<li>Calls API via <code>frontend/src/lib/api.ts</code> using
+<code>NEXT_PUBLIC_API_BASE_URL</code> (defaults to
+<code>http://localhost:8000/api/v1</code>).</li>
+<li>Uses <code>credentials: 'include'</code> so browser sends the auth
+cookie.</li>
+</ul></li>
+<li><strong>Tailwind CSS / PostCSS</strong> for styling.</li>
+<li><strong>Supabase JS packages</strong>
+(<code>@supabase/supabase-js</code>, <code>@supabase/ssr</code>) are
+installed (available for Supabase Auth/client integration).</li>
+</ul>
+<h3 id="edge-api-gateway-frontend-delivery-api-proxy">Edge / API Gateway
+(frontend delivery + API proxy)</h3>
+<ul>
+<li><strong>Cloudflare Worker</strong> (<code>frontend/worker.js</code>)
+with <strong>Workers Static Assets</strong>
+(<code>frontend/wrangler.jsonc</code>).
+<ul>
+<li>Serves the static Next.js export (<code>frontend/out</code>) via
+<code>env.ASSETS</code>.</li>
+<li>Proxies requests starting with <code>/api/</code> to the backend
+origin (<code>env.BACKEND_ORIGIN</code>).</li>
+<li>Adds forwarding headers: <code>x-forwarded-host</code>,
+<code>x-forwarded-proto</code>.</li>
+<li>Route/custom domain: <code>form.price3c.com</code>.</li>
+</ul></li>
+</ul>
+<h3 id="backend">Backend</h3>
+<ul>
+<li><strong>FastAPI + Uvicorn</strong>
+(<code>backend/app/main.py</code>,
+<code>backend/requirements.txt</code>).
+<ul>
+<li>Routers: <code>auth</code>, <code>ingestion</code>,
+<code>public</code>, <code>merchant</code>, <code>admin</code>,
+<code>commercial</code>, <code>leads</code>.</li>
+<li>CORS configured from <code>CORS_ORIGINS</code> env
+(<code>app.config.settings</code>).</li>
+<li>On startup: <code>Base.metadata.create_all()</code>; for Postgres
+creates <code>pg_trgm</code> extension + trigram indexes; bootstraps
+admin user from env.</li>
+<li>Health check: <code>GET /api/health</code> (runs
+<code>SELECT 1</code>).</li>
+</ul></li>
+<li><strong>SQLAlchemy 2.0 + psycopg (v3)</strong> for Postgres access
+(<code>backend/app/db.py</code>, <code>backend/app/config.py</code>).
+<ul>
+<li><code>DATABASE_URL</code> is normalized (<code>postgres://</code> /
+<code>postgresql://</code> -&gt;
+<code>postgresql+psycopg://</code>).</li>
+</ul></li>
+<li><strong>Pydantic / pydantic-settings</strong> for
+config/validation.</li>
+<li><strong>Auth/security:</strong> <code>passlib[bcrypt]</code>,
+<code>python-jose</code>, <code>pyotp</code>, signed session cookie
+(<code>uaeprice_session</code>).</li>
+<li><strong>Data ingestion:</strong> <code>pandas</code>,
+<code>openpyxl</code>, <code>python-multipart</code> (CSV/XLSX
+upload/inspect/preview/publish).</li>
+<li><strong>Other libs in stack:</strong> Redis + ARQ (queue/worker
+readiness), RapidFuzz (matching), httpx/orjson.</li>
+</ul>
+<h3 id="database">Database</h3>
+<ul>
+<li><strong>Supabase Postgres</strong> (production). Project ref:
+<code>qpzgbdomkbwoydtykzte</code> (ap-southeast-1).</li>
+<li>App schema is managed by SQLAlchemy models at startup
+(<code>create_all</code>) — no Alembic migration flow currently wired
+for deploy.</li>
+</ul>
+<h3 id="deployment-infra">Deployment / Infra</h3>
+<ul>
+<li><strong>Render</strong> web service for backend
+(<code>render.yaml</code>):
+<code>uvicorn app.main:app --host 0.0.0.0 --port $PORT</code>.</li>
+<li><strong>Cloudflare Worker</strong> for frontend + API proxy
+(<code>frontend/wrangler.jsonc</code>).</li>
+<li><strong>Docker Compose</strong> (<code>docker-compose.yml</code>)
+for full local/VPS stack:
+<code>db (postgres) + redis + api + web + worker + caddy</code>.</li>
+<li><strong>Caddy</strong> (<code>docker/Caddyfile</code>) for
+Docker/VPS reverse proxy/TLS.</li>
+</ul>
+<hr />
+<h2 id="how-components-talk-request-flow">3) How components talk
+(request flow)</h2>
+<h3 id="production-current-split-deploy">Production (current split
+deploy)</h3>
+<ol type="1">
+<li>User opens <code>https://form.price3c.com</code>.</li>
+<li>Cloudflare Worker serves static frontend files from
+<code>out/</code> (<code>env.ASSETS</code>).</li>
+<li>Frontend JS calls <code>NEXT_PUBLIC_API_BASE_URL</code> (set to
+<code>https://form.price3c.com/api/v1</code>).</li>
+<li>Request hits <code>form.price3c.com/api/v1/*</code> -&gt; Cloudflare
+Worker detects <code>/api/</code> and proxies to
+<code>BACKEND_ORIGIN</code>
+(<code>https://price3c-form.onrender.com</code>).</li>
+<li>FastAPI handles route, reads/writes Supabase Postgres via
+SQLAlchemy, returns JSON.</li>
+<li>Browser receives response; auth uses <code>uaeprice_session</code>
+cookie (sent because <code>credentials: 'include'</code>).</li>
+</ol>
+<h3 id="dockervps-flow">Docker/VPS flow</h3>
+<ol type="1">
+<li>User opens <code>https://form.price3c.com</code>.</li>
+<li>Caddy terminates TLS and routes:
+<ul>
+<li><code>/api/*</code> -&gt; <code>api:8000</code> (FastAPI)</li>
+<li>everything else -&gt; <code>web:3000</code> (Next.js)</li>
+</ul></li>
+</ol>
+<h3 id="key-api-routes">Key API routes</h3>
+<ul>
+<li>Auth: <code>POST /api/v1/auth/signup</code>,
+<code>POST /api/v1/auth/login</code>,
+<code>POST /api/v1/auth/logout</code>,
+<code>GET /api/v1/auth/me</code></li>
+<li>Merchant: <code>GET/POST /api/v1/merchant/branches</code>,
+<code>GET /api/v1/merchant/runs</code>,
+<code>GET /api/v1/merchant/benchmark</code></li>
+<li>Ingestion: <code>POST /api/v1/ingestion/inspect</code>,
+<code>POST /api/v1/ingestion/preview</code>,
+<code>POST /api/v1/ingestion/publish</code></li>
+<li>Public: <code>GET /api/v1/public/search</code>,
+<code>POST /api/v1/public/basket/optimize</code>,
+<code>GET /api/v1/price3c/feed</code></li>
+<li>Leads: <code>GET /api/v1/leads/whatsapp/{offer_id}</code></li>
+<li>Admin: <code>GET /api/v1/admin/merchants</code>, approve/reject,
+wallet topups, anomalies</li>
+</ul>
+<hr />
+<h2 id="where-the-api-gateway-works">4) Where the “API Gateway”
+works</h2>
+<p>There are <strong>two gateway layers</strong> depending on
+deployment:</p>
+<ol type="1">
+<li><strong>Cloudflare Worker gateway (production / current) —
+<code>frontend/worker.js</code></strong>
+<ul>
+<li>Public entry: <code>https://form.price3c.com</code></li>
+<li>If path starts with <code>/api/</code>: forwards to
+<code>https://price3c-form.onrender.com</code> (Render FastAPI).</li>
+<li>Otherwise: serves static frontend assets.</li>
+<li>This is the browser-facing gateway that unifies frontend + API under
+one domain (avoids CORS complexity and keeps cookie flow simple).</li>
+</ul></li>
+<li><strong>Caddy gateway (Docker/VPS) —
+<code>docker/Caddyfile</code></strong>
+<ul>
+<li>Public entry: <code>https://form.price3c.com</code></li>
+<li><code>handle /api/*</code> -&gt;
+<code>reverse_proxy api:8000</code></li>
+<li>default -&gt; <code>reverse_proxy web:3000</code></li>
+</ul></li>
+</ol>
+<blockquote>
+<p>The FastAPI app itself is the backend service (not the gateway). The
+gateway is the edge/proxy in front of it (Worker or Caddy).</p>
+</blockquote>
+<hr />
+<h2 id="az-guide-for-a-new-developer-build-this-type-of-project">5) A–Z
+guide for a new developer (build this type of project)</h2>
+<h3 id="a.-prerequisites">A. Prerequisites</h3>
+<ul>
+<li>Node.js 20+, npm</li>
+<li>Python 3.12+</li>
+<li>Git</li>
+<li>A Supabase Postgres project (or local Postgres)</li>
+<li>Cloudflare account (for Worker deploy) / Render account (for
+backend)</li>
+</ul>
+<h3 id="b.-get-the-code">B. Get the code</h3>
+<div class="sourceCode" id="cb1"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> clone https://github.com/zemen-ethio/price3c-form.git</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> price3c-form</span></code></pre></div>
+<h3 id="c.-understand-repo-layout">C. Understand repo layout</h3>
+<ul>
+<li><code>frontend/</code> = Next.js UI + Cloudflare Worker proxy</li>
+<li><code>backend/</code> = FastAPI API</li>
+<li><code>docker/</code> = Caddy config</li>
+<li><code>docker-compose.yml</code> = full local/VPS stack</li>
+<li><code>render.yaml</code> = Render backend blueprint</li>
+<li><code>.env.example</code> / <code>.env.production.example</code> =
+env templates</li>
+</ul>
+<h3 id="d.-configure-environment">D. Configure environment</h3>
+<p>Copy env template and set real values:</p>
+<div class="sourceCode" id="cb2"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="fu">cp</span> .env.example .env</span></code></pre></div>
+<p>Minimum required: - <code>DATABASE_URL</code> (Supabase pooler URI;
+URL-encode password special chars like <code>@</code> -&gt;
+<code>%40</code>) - <code>SECRET_KEY</code> (long random) -
+<code>ADMIN_BOOTSTRAP_EMAIL</code> /
+<code>ADMIN_BOOTSTRAP_PASSWORD</code> -
+<code>NEXT_PUBLIC_API_BASE_URL</code>
+(<code>http://localhost:8000/api/v1</code> for local)</p>
+<h3 id="e.-run-backend-locally">E. Run backend locally</h3>
+<div class="sourceCode" id="cb3"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> backend</span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="ex">python</span> <span class="at">-m</span> venv .venv</span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a><span class="co"># Windows: .venv\Scripts\activate</span></span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a><span class="co"># macOS/Linux: source .venv/bin/activate</span></span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a><span class="ex">pip</span> install <span class="at">-r</span> requirements.txt</span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a><span class="ex">uvicorn</span> app.main:app <span class="at">--reload</span> <span class="at">--host</span> 0.0.0.0 <span class="at">--port</span> 8000</span></code></pre></div>
+<p>Verify: <code>http://localhost:8000/api/health</code> -&gt;
+<code>{"ok":true,...}</code></p>
+<h3 id="f.-run-frontend-locally">F. Run frontend locally</h3>
+<div class="sourceCode" id="cb4"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> frontend</span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a><span class="ex">npm</span> ci</span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a><span class="ex">npm</span> run dev</span></code></pre></div>
+<p>Open <code>http://localhost:3000</code>.</p>
+<h3 id="g.-verify-auth-bootstrap">G. Verify auth bootstrap</h3>
+<ul>
+<li>Login with <code>ADMIN_BOOTSTRAP_EMAIL</code> /
+<code>ADMIN_BOOTSTRAP_PASSWORD</code> via
+<code>/login?role=admin</code>.</li>
+<li>Or create merchant via signup endpoint/UI.</li>
+</ul>
+<h3 id="h.-core-data-flow-to-implementunderstand">H. Core data flow to
+implement/understand</h3>
+<ol type="1">
+<li><strong>Signup/Login</strong> (<code>/api/v1/auth/*</code>) -&gt;
+session cookie.</li>
+<li><strong>Create branch</strong>
+(<code>/api/v1/merchant/branches</code>).</li>
+<li><strong>Upload price file</strong>
+(<code>/api/v1/ingestion/inspect</code> -&gt; <code>preview</code> -&gt;
+<code>publish</code>).</li>
+<li><strong>Public feed/search</strong>
+(<code>/api/v1/price3c/feed</code>, <code>/api/v1/public/search</code>)
+consumed by price site.</li>
+</ol>
+<h3 id="i.-build-frontend-static-export-for-worker-deploy">I. Build
+frontend static export (for Worker deploy)</h3>
+<div class="sourceCode" id="cb5"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> frontend</span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a><span class="bu">set</span> NEXT_PUBLIC_API_BASE_URL=https://form.price3c.com/api/v1   <span class="co"># PowerShell: $env:NEXT_PUBLIC_API_BASE_URL=&quot;...&quot;</span></span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a><span class="ex">npm</span> run build</span></code></pre></div>
+<p>(<code>next.config.js</code> uses static export when
+<code>STATIC_EXPORT=1</code>; Cloudflare script uses
+<code>build:cloudflare</code>.)</p>
+<h3 id="j.-deploy-backend-render">J. Deploy backend (Render)</h3>
+<ul>
+<li>Create Render web service from <code>render.yaml</code> (root
+<code>backend</code>).</li>
+<li>Set env vars: <code>DATABASE_URL</code>, <code>SECRET_KEY</code>,
+<code>ADMIN_BOOTSTRAP_EMAIL</code>,
+<code>ADMIN_BOOTSTRAP_PASSWORD</code>, <code>CORS_ORIGINS</code>,
+<code>PUBLIC_BASE_URL</code>, <code>APP_ENV=production</code>.</li>
+<li>Use Supabase <strong>pooler</strong> URL (session mode 5432
+recommended for SQLAlchemy). Example format:
+<code>postgresql://postgres.&lt;ref&gt;:&lt;PASSWORD&gt;@aws-0-&lt;region&gt;.pooler.supabase.com:5432/postgres?sslmode=require</code></li>
+</ul>
+<h3 id="k.-deploy-frontendgateway-cloudflare-worker">K. Deploy
+frontend/gateway (Cloudflare Worker)</h3>
+<ul>
+<li>Set <code>frontend/wrangler.jsonc</code>
+<code>vars.BACKEND_ORIGIN</code> to Render backend URL.</li>
+<li>Deploy:</li>
+</ul>
+<div class="sourceCode" id="cb6"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> frontend</span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a><span class="ex">npm</span> run build:cloudflare</span>
+<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a><span class="ex">npx</span> wrangler deploy</span></code></pre></div>
+<h3 id="l.-connect-the-pieces">L. Connect the pieces</h3>
+<ul>
+<li>Worker <code>BACKEND_ORIGIN</code> -&gt; Render backend.</li>
+<li>Frontend <code>NEXT_PUBLIC_API_BASE_URL</code> -&gt;
+<code>https://form.price3c.com/api/v1</code> (same domain,
+proxied).</li>
+<li>Backend <code>CORS_ORIGINS</code> includes
+<code>https://form.price3c.com</code>.</li>
+<li>Main price site uses feed:
+<code>https://form.price3c.com/api/v1/price3c/feed</code>.</li>
+</ul>
+<h3 id="m.-production-smoke-test">M. Production smoke test</h3>
+<div class="sourceCode" id="cb7"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="ex">curl</span> https://price3c-form.onrender.com/api/health</span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a><span class="ex">curl</span> https://form.price3c.com/api/health</span>
+<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a><span class="ex">curl</span> https://form.price3c.com/api/v1/price3c/feed</span></code></pre></div>
+<h3 id="n.-troubleshooting-real-issues-seen">N. Troubleshooting (real
+issues seen)</h3>
+<ul>
+<li><strong><code>Name or service not known</code> (DB host):</strong>
+bad <code>DATABASE_URL</code> host/ref. Fix env var.</li>
+<li><strong><code>@</code> in DB password:</strong> URL-encode as
+<code>%40</code>.</li>
+<li><strong>Schema mismatch on startup (<code>uuid</code> vs
+<code>varchar</code>):</strong> DB has incompatible old schema. For a
+fresh project, reset <code>public</code> schema in Supabase, then
+redeploy.</li>
+<li><strong>Cloudflare “Variables cannot be added to a Worker that only
+has static assets”:</strong> deploy as Worker+script
+(<code>wrangler deploy</code>) not static-assets-only; set
+<code>vars</code> in <code>wrangler.jsonc</code>.</li>
+<li><strong>Frontend calls localhost in prod:</strong> rebuild with
+correct <code>NEXT_PUBLIC_API_BASE_URL</code>.</li>
+</ul>
+<h3 id="o.-safe-next-improvements">O. Safe next improvements</h3>
+<ul>
+<li>Add Alembic migrations (replace startup <code>create_all</code> for
+production evolution).</li>
+<li>Set cookie <code>secure=True</code> behind HTTPS-only
+production.</li>
+<li>Add structured logging/monitoring and rate-limit/WAF rules.</li>
+<li>Add CI deploy workflows (Render/Cloudflare) with env secrets.</li>
+</ul>
+<hr />
+<h2 id="test-data-copypaste">6) Test data (copy/paste)</h2>
+<h3 id="a.-admin-login-api">A. Admin login (API)</h3>
+<p>Use the real bootstrap credentials from your Render env
+(<code>ADMIN_BOOTSTRAP_EMAIL</code> /
+<code>ADMIN_BOOTSTRAP_PASSWORD</code>).</p>
+<div class="sourceCode" id="cb8"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="ex">curl</span> <span class="at">-i</span> <span class="at">-c</span> cookies.txt <span class="at">-X</span> POST https://form.price3c.com/api/v1/auth/login <span class="dt">\</span></span>
+<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a>  <span class="at">-H</span> <span class="st">&quot;Content-Type: application/json&quot;</span> <span class="dt">\</span></span>
+<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a>  <span class="at">-d</span> <span class="st">&#39;{&quot;email&quot;:&quot;admin@price3c.com&quot;,&quot;password&quot;:&quot;&lt;ADMIN_BOOTSTRAP_PASSWORD&gt;&quot;}&#39;</span></span></code></pre></div>
+<p>Check session:</p>
+<div class="sourceCode" id="cb9"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="ex">curl</span> <span class="at">-b</span> cookies.txt https://form.price3c.com/api/v1/auth/me</span></code></pre></div>
+<h3 id="b.-merchant-signup-api">B. Merchant signup (API)</h3>
+<div class="sourceCode" id="cb10"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="ex">curl</span> <span class="at">-X</span> POST https://form.price3c.com/api/v1/auth/signup <span class="dt">\</span></span>
+<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a>  <span class="at">-H</span> <span class="st">&quot;Content-Type: application/json&quot;</span> <span class="dt">\</span></span>
+<span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a>  <span class="at">-d</span> <span class="st">&#39;{</span></span>
+<span id="cb10-4"><a href="#cb10-4" aria-hidden="true" tabindex="-1"></a><span class="st">    &quot;email&quot;:&quot;merchant1@example.com&quot;,</span></span>
+<span id="cb10-5"><a href="#cb10-5" aria-hidden="true" tabindex="-1"></a><span class="st">    &quot;password&quot;:&quot;TestPass123!&quot;,</span></span>
+<span id="cb10-6"><a href="#cb10-6" aria-hidden="true" tabindex="-1"></a><span class="st">    &quot;merchant_name&quot;:&quot;Demo Mobile Store&quot;,</span></span>
+<span id="cb10-7"><a href="#cb10-7" aria-hidden="true" tabindex="-1"></a><span class="st">    &quot;trade_license_no&quot;:&quot;TL-123456&quot;</span></span>
+<span id="cb10-8"><a href="#cb10-8" aria-hidden="true" tabindex="-1"></a><span class="st">  }&#39;</span></span></code></pre></div>
+<p>Then login as merchant:</p>
+<div class="sourceCode" id="cb11"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="ex">curl</span> <span class="at">-i</span> <span class="at">-c</span> merchant-cookies.txt <span class="at">-X</span> POST https://form.price3c.com/api/v1/auth/login <span class="dt">\</span></span>
+<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a>  <span class="at">-H</span> <span class="st">&quot;Content-Type: application/json&quot;</span> <span class="dt">\</span></span>
+<span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a>  <span class="at">-d</span> <span class="st">&#39;{&quot;email&quot;:&quot;merchant1@example.com&quot;,&quot;password&quot;:&quot;TestPass123!&quot;}&#39;</span></span></code></pre></div>
+<h3 id="c.-create-a-branch-merchant-session">C. Create a branch
+(merchant session)</h3>
+<div class="sourceCode" id="cb12"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a><span class="ex">curl</span> <span class="at">-b</span> merchant-cookies.txt <span class="at">-X</span> POST https://form.price3c.com/api/v1/merchant/branches <span class="dt">\</span></span>
+<span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a>  <span class="at">-H</span> <span class="st">&quot;Content-Type: application/json&quot;</span> <span class="dt">\</span></span>
+<span id="cb12-3"><a href="#cb12-3" aria-hidden="true" tabindex="-1"></a>  <span class="at">-d</span> <span class="st">&#39;{</span></span>
+<span id="cb12-4"><a href="#cb12-4" aria-hidden="true" tabindex="-1"></a><span class="st">    &quot;name&quot;:&quot;Dubai Mall Branch&quot;,</span></span>
+<span id="cb12-5"><a href="#cb12-5" aria-hidden="true" tabindex="-1"></a><span class="st">    &quot;emirate&quot;:&quot;Dubai&quot;,</span></span>
+<span id="cb12-6"><a href="#cb12-6" aria-hidden="true" tabindex="-1"></a><span class="st">    &quot;area&quot;:&quot;Downtown&quot;</span></span>
+<span id="cb12-7"><a href="#cb12-7" aria-hidden="true" tabindex="-1"></a><span class="st">  }&#39;</span></span></code></pre></div>
+<h3 id="d.-sample-csv-for-ingestion-save-as-sample-prices.csv">D. Sample
+CSV for ingestion (save as <code>sample-prices.csv</code>)</h3>
+<div class="sourceCode" id="cb13"><pre
+class="sourceCode csv"><code class="sourceCode csv"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a>merchant_sku,<span class="va">display_name_en,</span><span class="st">display_name_ar,</span><span class="bu">brand,</span><span class="pp">category,</span><span class="ch">regular_price_aed,</span><span class="fu">promo_price_aed,</span><span class="bn">vat_included,</span><span class="op">in_stock,</span><span class="dt">gtin</span></span>
+<span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a>SKU-IPH15P-256,<span class="va">Apple iPhone 15 Pro 256GB,</span><span class="st">ابل ايفون 15 برو 256,</span><span class="bu">Apple,</span><span class="pp">Mobile Phones,</span><span class="ch">4299,</span><span class="fu">3999,</span><span class="bn">true,</span><span class="op">true,</span><span class="dt">0194253812345</span></span>
+<span id="cb13-3"><a href="#cb13-3" aria-hidden="true" tabindex="-1"></a>SKU-S24U-256,<span class="va">Samsung Galaxy S24 Ultra 256GB,</span><span class="st">سامسونج جالكسي اس 24 الترا 256,</span><span class="bu">Samsung,</span><span class="pp">Mobile Phones,</span><span class="ch">4899,</span><span class="fu">,</span><span class="bn">true,</span><span class="op">true,</span><span class="dt">0880601234567</span></span>
+<span id="cb13-4"><a href="#cb13-4" aria-hidden="true" tabindex="-1"></a>SKU-PIX9-128,<span class="va">Google Pixel 9 128GB,</span><span class="st">جوجل بيكسل 9 128,</span><span class="bu">Google,</span><span class="pp">Mobile Phones,</span><span class="ch">3299,</span><span class="fu">3099,</span><span class="bn">true,</span><span class="op">false,</span><span class="dt">0012345678905</span></span></code></pre></div>
+<h3 id="e.-ingestion-flow-merchant-session">E. Ingestion flow (merchant
+session)</h3>
+<p>Inspect file/columns:</p>
+<div class="sourceCode" id="cb14"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a><span class="ex">curl</span> <span class="at">-b</span> merchant-cookies.txt <span class="at">-X</span> POST https://form.price3c.com/api/v1/ingestion/inspect <span class="dt">\</span></span>
+<span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a>  <span class="at">-F</span> <span class="st">&quot;file=@sample-prices.csv&quot;</span></span></code></pre></div>
+<p>Preview (map columns to canonical fields; adjust keys to match your
+inspect response):</p>
+<div class="sourceCode" id="cb15"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a><span class="ex">curl</span> <span class="at">-b</span> merchant-cookies.txt <span class="at">-X</span> POST https://form.price3c.com/api/v1/ingestion/preview <span class="dt">\</span></span>
+<span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a>  <span class="at">-H</span> <span class="st">&quot;Content-Type: application/json&quot;</span> <span class="dt">\</span></span>
+<span id="cb15-3"><a href="#cb15-3" aria-hidden="true" tabindex="-1"></a>  <span class="at">-d</span> <span class="st">&#39;{</span></span>
+<span id="cb15-4"><a href="#cb15-4" aria-hidden="true" tabindex="-1"></a><span class="st">    &quot;branch_id&quot;:&quot;&lt;BRANCH_ID&gt;&quot;,</span></span>
+<span id="cb15-5"><a href="#cb15-5" aria-hidden="true" tabindex="-1"></a><span class="st">    &quot;vertical&quot;:&quot;electronics&quot;,</span></span>
+<span id="cb15-6"><a href="#cb15-6" aria-hidden="true" tabindex="-1"></a><span class="st">    &quot;mapping&quot;: {</span></span>
+<span id="cb15-7"><a href="#cb15-7" aria-hidden="true" tabindex="-1"></a><span class="st">      &quot;merchant_sku&quot;:&quot;merchant_sku&quot;,</span></span>
+<span id="cb15-8"><a href="#cb15-8" aria-hidden="true" tabindex="-1"></a><span class="st">      &quot;display_name_en&quot;:&quot;display_name_en&quot;,</span></span>
+<span id="cb15-9"><a href="#cb15-9" aria-hidden="true" tabindex="-1"></a><span class="st">      &quot;display_name_ar&quot;:&quot;display_name_ar&quot;,</span></span>
+<span id="cb15-10"><a href="#cb15-10" aria-hidden="true" tabindex="-1"></a><span class="st">      &quot;brand&quot;:&quot;brand&quot;,</span></span>
+<span id="cb15-11"><a href="#cb15-11" aria-hidden="true" tabindex="-1"></a><span class="st">      &quot;category&quot;:&quot;category&quot;,</span></span>
+<span id="cb15-12"><a href="#cb15-12" aria-hidden="true" tabindex="-1"></a><span class="st">      &quot;regular_price_aed&quot;:&quot;regular_price_aed&quot;,</span></span>
+<span id="cb15-13"><a href="#cb15-13" aria-hidden="true" tabindex="-1"></a><span class="st">      &quot;promo_price_aed&quot;:&quot;promo_price_aed&quot;,</span></span>
+<span id="cb15-14"><a href="#cb15-14" aria-hidden="true" tabindex="-1"></a><span class="st">      &quot;vat_included&quot;:&quot;vat_included&quot;,</span></span>
+<span id="cb15-15"><a href="#cb15-15" aria-hidden="true" tabindex="-1"></a><span class="st">      &quot;in_stock&quot;:&quot;in_stock&quot;,</span></span>
+<span id="cb15-16"><a href="#cb15-16" aria-hidden="true" tabindex="-1"></a><span class="st">      &quot;gtin&quot;:&quot;gtin&quot;</span></span>
+<span id="cb15-17"><a href="#cb15-17" aria-hidden="true" tabindex="-1"></a><span class="st">    },</span></span>
+<span id="cb15-18"><a href="#cb15-18" aria-hidden="true" tabindex="-1"></a><span class="st">    &quot;rows&quot;:[</span></span>
+<span id="cb15-19"><a href="#cb15-19" aria-hidden="true" tabindex="-1"></a><span class="st">      {&quot;merchant_sku&quot;:&quot;SKU-IPH15P-256&quot;,&quot;display_name_en&quot;:&quot;Apple iPhone 15 Pro 256GB&quot;,&quot;display_name_ar&quot;:&quot;ابل ايفون 15 برو 256&quot;,&quot;brand&quot;:&quot;Apple&quot;,&quot;category&quot;:&quot;Mobile Phones&quot;,&quot;regular_price_aed&quot;:4299,&quot;promo_price_aed&quot;:3999,&quot;vat_included&quot;:true,&quot;in_stock&quot;:true,&quot;gtin&quot;:&quot;0194253812345&quot;},</span></span>
+<span id="cb15-20"><a href="#cb15-20" aria-hidden="true" tabindex="-1"></a><span class="st">      {&quot;merchant_sku&quot;:&quot;SKU-S24U-256&quot;,&quot;display_name_en&quot;:&quot;Samsung Galaxy S24 Ultra 256GB&quot;,&quot;display_name_ar&quot;:&quot;سامسونج جالكسي اس 24 الترا 256&quot;,&quot;brand&quot;:&quot;Samsung&quot;,&quot;category&quot;:&quot;Mobile Phones&quot;,&quot;regular_price_aed&quot;:4899,&quot;promo_price_aed&quot;:null,&quot;vat_included&quot;:true,&quot;in_stock&quot;:true,&quot;gtin&quot;:&quot;0880601234567&quot;}</span></span>
+<span id="cb15-21"><a href="#cb15-21" aria-hidden="true" tabindex="-1"></a><span class="st">    ]</span></span>
+<span id="cb15-22"><a href="#cb15-22" aria-hidden="true" tabindex="-1"></a><span class="st">  }&#39;</span></span></code></pre></div>
+<p>Publish (same payload shape used by your UI flow / preview
+result):</p>
+<div class="sourceCode" id="cb16"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a><span class="ex">curl</span> <span class="at">-b</span> merchant-cookies.txt <span class="at">-X</span> POST https://form.price3c.com/api/v1/ingestion/publish <span class="dt">\</span></span>
+<span id="cb16-2"><a href="#cb16-2" aria-hidden="true" tabindex="-1"></a>  <span class="at">-H</span> <span class="st">&quot;Content-Type: application/json&quot;</span> <span class="dt">\</span></span>
+<span id="cb16-3"><a href="#cb16-3" aria-hidden="true" tabindex="-1"></a>  <span class="at">-d</span> <span class="st">&#39;{</span></span>
+<span id="cb16-4"><a href="#cb16-4" aria-hidden="true" tabindex="-1"></a><span class="st">    &quot;branch_id&quot;:&quot;&lt;BRANCH_ID&gt;&quot;,</span></span>
+<span id="cb16-5"><a href="#cb16-5" aria-hidden="true" tabindex="-1"></a><span class="st">    &quot;vertical&quot;:&quot;electronics&quot;,</span></span>
+<span id="cb16-6"><a href="#cb16-6" aria-hidden="true" tabindex="-1"></a><span class="st">    &quot;is_full_upload&quot;: false,</span></span>
+<span id="cb16-7"><a href="#cb16-7" aria-hidden="true" tabindex="-1"></a><span class="st">    &quot;rows&quot;:[</span></span>
+<span id="cb16-8"><a href="#cb16-8" aria-hidden="true" tabindex="-1"></a><span class="st">      {&quot;merchant_sku&quot;:&quot;SKU-IPH15P-256&quot;,&quot;display_name_en&quot;:&quot;Apple iPhone 15 Pro 256GB&quot;,&quot;brand&quot;:&quot;Apple&quot;,&quot;category&quot;:&quot;Mobile Phones&quot;,&quot;regular_price_aed&quot;:4299,&quot;promo_price_aed&quot;:3999,&quot;vat_included&quot;:true,&quot;in_stock&quot;:true,&quot;gtin&quot;:&quot;0194253812345&quot;}</span></span>
+<span id="cb16-9"><a href="#cb16-9" aria-hidden="true" tabindex="-1"></a><span class="st">    ]</span></span>
+<span id="cb16-10"><a href="#cb16-10" aria-hidden="true" tabindex="-1"></a><span class="st">  }&#39;</span></span></code></pre></div>
+<blockquote>
+<p>Note: exact inspect/preview/publish payload fields can vary slightly
+by implementation; if a call fails, use the browser Network tab on the
+Merchant page (it calls the same endpoints) and copy the request body
+shape.</p>
+</blockquote>
+<h3 id="f.-public-verification">F. Public verification</h3>
+<div class="sourceCode" id="cb17"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a><span class="ex">curl</span> <span class="st">&quot;https://form.price3c.com/api/v1/price3c/feed&quot;</span></span>
+<span id="cb17-2"><a href="#cb17-2" aria-hidden="true" tabindex="-1"></a><span class="ex">curl</span> <span class="st">&quot;https://form.price3c.com/api/v1/public/search?q=iPhone&quot;</span></span></code></pre></div>
+<p>Basket optimize sample:</p>
+<div class="sourceCode" id="cb18"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a><span class="ex">curl</span> <span class="at">-X</span> POST https://form.price3c.com/api/v1/public/basket/optimize <span class="dt">\</span></span>
+<span id="cb18-2"><a href="#cb18-2" aria-hidden="true" tabindex="-1"></a>  <span class="at">-H</span> <span class="st">&quot;Content-Type: application/json&quot;</span> <span class="dt">\</span></span>
+<span id="cb18-3"><a href="#cb18-3" aria-hidden="true" tabindex="-1"></a>  <span class="at">-d</span> <span class="st">&#39;{&quot;items&quot;:[{&quot;query&quot;:&quot;iPhone 15 Pro&quot;,&quot;qty&quot;:1},{&quot;query&quot;:&quot;Galaxy S24 Ultra&quot;,&quot;qty&quot;:1}]}&#39;</span></span></code></pre></div>
+<hr />
+<h2 id="quick-reference-current-production-values">7) Quick reference
+(current production values)</h2>
+<ul>
+<li>Frontend/Worker domain: <code>https://form.price3c.com</code></li>
+<li>Worker -&gt; backend origin:
+<code>https://price3c-form.onrender.com</code></li>
+<li>Backend health: <code>/api/health</code></li>
+<li>Feed for main site: <code>/api/v1/price3c/feed</code></li>
+<li>DB: Supabase Postgres (<code>qpzgbdomkbwoydtykzte</code>,
+ap-southeast-1, pooler host)</li>
+</ul>
+</body>
+</html>
