@@ -44,6 +44,11 @@ function LoginInner() {
     })();
   }, [router, next, useSupabase, supabase]);
 
+  useEffect(() => {
+    const r = (sp.get('role') === 'admin' ? 'admin' : 'merchant') as Role;
+    setRole(r);
+  }, [sp]);
+
   useEffect(() => { setMsg(''); setMode('signin'); setPassword(''); }, [role]);
 
   async function onSignIn(e: React.FormEvent) {
