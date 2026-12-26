@@ -53,16 +53,12 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       </head>
       <body className={plusJakarta.className}>
         <header className="sticky top-0 z-40 border-b border-[rgba(90,112,158,0.30)] bg-[rgba(6,24,68,0.55)] backdrop-blur-[18px] backdrop-saturate-150">
-          <div className="mx-auto flex w-full max-w-6xl flex-col gap-4 px-5 py-4 sm:flex-row sm:items-center sm:justify-between sm:px-6">
-            <Link href="/" className="leading-tight" aria-label="form.price3c.com home">
-              <span className="block text-[18px] font-bold tracking-[-0.01em] text-white">form.price3c.com</span>
-              <span className="block text-[12px] font-medium text-[#B8C5DB]">Merchant &amp; Admin Portal</span>
-            </Link>
-            <nav className="flex flex-wrap items-center gap-x-5 gap-y-2 text-[14px] font-semibold text-[#D7E2F5]">
-              <Link href="/" className="transition-colors hover:text-white">Search</Link>
-              <Link href="/basket" className="transition-colors hover:text-white">Smart Basket</Link>
-              <Link href="/login?role=merchant&next=/merchant" className="transition-colors hover:text-white">Merchant Sign in</Link>
-              <Link href="/login?role=admin&next=/admin" className="transition-colors hover:text-white">Admin Sign in</Link>
+          <div className="mx-auto flex w-full max-w-6xl items-center justify-center px-5 py-5 sm:px-6">
+            <nav className="flex flex-wrap items-center justify-center gap-x-8 gap-y-3 text-[17px] font-bold tracking-[0.01em] text-white sm:text-[20px]">
+              <Link href="/" className="transition-colors hover:text-[#9FD6FF]">Search</Link>
+              <Link href="/basket" className="transition-colors hover:text-[#9FD6FF]">Smart Basket</Link>
+              <Link href="/login?role=merchant&next=/merchant" className="transition-colors hover:text-[#9FD6FF]">Merchant Login</Link>
+              <Link href="/login?role=admin&next=/admin" className="transition-colors hover:text-[#9FD6FF]">Admin Login</Link>
             </nav>
           </div>
         </header>

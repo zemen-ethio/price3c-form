@@ -25,19 +25,26 @@ function LoginInner() {
   const supabase = createClient();
 
   useEffect(() => {
+    const safeNext = next && next.startsWith('/') && !next.startsWith('//') ? next : '';
+    const destForRole = (r: string) => {
+      const roleDest = r === 'admin' ? '/admin' : '/merchant';
+      // Only honor next when it stays within the signed-in role's area.
+      if (safeNext.startsWith(roleDest)) return safeNext;
+      return roleDest;
+    };
+
     (async () => {
       try {
         if (useSupabase && supabase) {
           const { data: { user } } = await supabase.auth.getUser();
           if (user) {
             const r = (user.app_metadata?.role || user.user_metadata?.role || 'merchant').toString();
-            router.replace(next || (r === 'admin' ? '/admin' : '/merchant'));
+            router.replace(destForRole(r));
             return;
           }
         } else {
           const me = await api('/auth/me');
-          if (me?.role === 'merchant') { router.replace(next || '/merchant'); return; }
-          if (me?.role === 'admin') { router.replace(next || '/admin'); return; }
+          if (me?.role === 'merchant' || me?.role === 'admin') { router.replace(destForRole(me.role)); return; }
         }
       } catch {}
       setChecking(false);
@@ -54,6 +61,12 @@ function LoginInner() {
   async function onSignIn(e: React.FormEvent) {
     e.preventDefault();
     setLoading(true); setMsg('');
+    const safeNext = next && next.startsWith('/') && !next.startsWith('//') ? next : '';
+    const destForRole = (r: string) => {
+      const roleDest = r === 'admin' ? '/admin' : '/merchant';
+      if (safeNext.startsWith(roleDest)) return safeNext;
+      return roleDest;
+    };
     try {
       if (useSupabase && supabase) {
         const { data, error } = await supabase.auth.signInWithPassword({ email, password });
@@ -61,16 +74,16 @@ function LoginInner() {
         const user = data.user;
         const r = (user?.app_metadata?.role || user?.user_metadata?.role || role).toString();
         if (role === 'admin' && r !== 'admin') { setMsg('This account is not an admin. Ask an admin to set your role=admin in Supabase profiles.'); setLoading(false); return; }
-        router.replace(next || (r === 'admin' ? '/admin' : '/merchant'));
+        if (role === 'merchant' && r === 'admin') { setMsg('This account is an admin account. Use Admin sign in.'); setLoading(false); return; }
+        router.replace(destForRole(r));
         router.refresh();
         return;
       }
       // fallback: existing FastAPI auth
       const r = await api('/auth/login', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ email, password }) });
-      const dest = next || (r.role === 'admin' ? '/admin' : '/merchant');
       if (role === 'admin' && r.role !== 'admin') { setMsg('This account is not an admin account. Use Merchant sign in.'); setLoading(false); return; }
       if (role === 'merchant' && r.role !== 'merchant') { setMsg('This account is an admin account. Use Admin sign in.'); setLoading(false); return; }
-      router.replace(dest);
+      router.replace(destForRole(r.role));
     } catch (err: any) { setMsg(err.message || 'Sign in failed'); }
     setLoading(false);
   }
