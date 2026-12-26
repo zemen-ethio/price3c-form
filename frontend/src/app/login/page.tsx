@@ -88,6 +88,7 @@ function LoginInner() {
 
   useEffect(() => {
     const safeNext = next && next.startsWith('/') && !next.startsWith('//') ? next : '';
+    const requestedRole = (sp.get('role') === 'admin' ? 'admin' : 'merchant') as Role;
     const destForRole = (r: string) => {
       const roleDest = r === 'admin' ? '/admin' : '/merchant';
       // Only honor next when it stays within the signed-in role's area.
@@ -101,17 +102,24 @@ function LoginInner() {
           const { data: { user } } = await supabase.auth.getUser();
           if (user) {
             const r = (user.app_metadata?.role || user.user_metadata?.role || 'merchant').toString();
-            router.replace(destForRole(r));
+            if (r === requestedRole) { router.replace(destForRole(r)); return; }
+            // Logged in as a different role: let them sign in with the requested role.
+            setChecking(false);
             return;
           }
         } else {
           const me = await api('/auth/me');
-          if (me?.role === 'merchant' || me?.role === 'admin') { router.replace(destForRole(me.role)); return; }
+          if (me?.role === 'merchant' || me?.role === 'admin') {
+            if (me.role === requestedRole) { router.replace(destForRole(me.role)); return; }
+            // Logged in as a different role: let them sign in with the requested role.
+            setChecking(false);
+            return;
+          }
         }
       } catch {}
       setChecking(false);
     })();
-  }, [router, next, useSupabase, supabase]);
+  }, [router, next, useSupabase, supabase, sp]);
 
   useEffect(() => {
     const r = (sp.get('role') === 'admin' ? 'admin' : 'merchant') as Role;
